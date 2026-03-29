@@ -1,0 +1,16 @@
+
+<suite name="API Test Suite" parallel="tests" thread-count="2">
+
+    <test name="User API Tests">
+        <classes>
+            <class name="tests.UserApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Product API Tests">
+        <classes>
+            <class name="tests.ProductApiTest"/>
+        </classes>
+    </test>
+
+</suite>
