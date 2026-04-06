@@ -11,9 +11,10 @@ import org.testng.ITestResult;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.MediaEntityBuilder;
-import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
+import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
+import com.framework.common.driver.DriverManager;
 import com.framework.common.utils.ScreenshotUtil;
 
 /**
@@ -32,16 +33,16 @@ public class ExtentReportListener implements ITestListener {
         new File(reportPath).mkdirs();
         
         String fileName = "ExtentReport_" + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date()) + ".html";
-        ExtentHtmlReporter htmlReporter = new ExtentHtmlReporter(reportPath + fileName);
+        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(reportPath + fileName);
         
         // Configure report
-        htmlReporter.config().setDocumentTitle("Hybrid Framework - UI Test Report");
-        htmlReporter.config().setReportName("UI Automation Test Results");
-        htmlReporter.config().setTheme(Theme.STANDARD);
-        htmlReporter.config().setEncoding("UTF-8");
+        sparkReporter.config().setDocumentTitle("Hybrid Framework - UI Test Report");
+        sparkReporter.config().setReportName("UI Automation Test Results");
+        sparkReporter.config().setTheme(Theme.STANDARD);
+        sparkReporter.config().setEncoding("UTF-8");
         
         extent = new ExtentReports();
-        extent.attachReporter(htmlReporter);
+        extent.attachReporter(sparkReporter);
         
         // Add system information
         extent.setSystemInfo("Framework", "Hybrid Automation Framework");
@@ -60,7 +61,6 @@ public class ExtentReportListener implements ITestListener {
         test.set(extentTest);
         
         // Add test description
-        String testName = result.getMethod().getMethodName();
         String testDescription = result.getMethod().getDescription();
         
         if (testDescription != null && !testDescription.isEmpty()) {
@@ -98,12 +98,12 @@ public class ExtentReportListener implements ITestListener {
         
         // Add screenshot if available
         try {
-            String screenshotPath = ScreenshotUtil.captureScreenshot(result.getMethod().getMethodName());
+            String screenshotPath = ScreenshotUtil.captureScreenshot(DriverManager.getDriver(), result.getMethod().getMethodName());
             if (screenshotPath != null) {
                 extentTest.fail("<b>Screenshot:</b>", 
-                    MediaEntityBuilder.createScreenCaptureFromPath(screenshotPath).build());
+                    com.aventstack.extentreports.MediaEntityBuilder.createScreenCaptureFromPath(screenshotPath).build());
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             extentTest.info("<b>Screenshot capture failed:</b> " + e.getMessage());
         }
         
@@ -126,7 +126,7 @@ public class ExtentReportListener implements ITestListener {
     @Override
     public void onFinish(ITestContext context) {
         // Generate summary
-        extentTest summary = extent.createTest("Test Execution Summary");
+        ExtentTest summary = extent.createTest("Test Execution Summary");
         
         int totalTests = context.getAllTestMethods().length;
         int passedTests = context.getPassedTests().size();

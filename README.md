@@ -97,17 +97,17 @@ browser.headless=false     # true/false
 
 ### **Setup Instructions**
 
-1. **Clone the Repository**
+1. **Clone Repository**
    ```bash
-   git clone <repository-url>
-   cd hybrid-framework
+   git clone https://github.com/TanyaCoder-27/Hybrid_Test_Automation_Framework.git
+   cd Hybrid_Test_Automation_Framework
    ```
 
 2. **Configure Browser**
    ```properties
    # Edit common/src/main/resources/config.properties
-   browser.type=chrome
-   browser.headless=false
+   browser.type=chrome        # chrome, edge, firefox
+   browser.headless=false     # true/false
    ```
 
 3. **Build Project**
@@ -172,7 +172,7 @@ screenshot.directory=screenshots
 screenshot.on.failure=true
 
 # Logging Configuration
-log.level=INFO
+log.level=DEBUG
 ```
 
 ---
